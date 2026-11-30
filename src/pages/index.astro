@@ -1,0 +1,24 @@
+---
+// La raíz solo elige idioma: catalán → /ca/, español → /es/, el resto → /en/.
+// Sin JavaScript, el `meta refresh` lleva a la versión en español.
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nacho Gallardo</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL('/es/', Astro.site)} />
+    <meta http-equiv="refresh" content="0; url=/es/" />
+    <script is:inline>
+      var lang = (navigator.language || 'es').toLowerCase();
+      var target = lang.indexOf('ca') === 0 ? '/ca/' : lang.indexOf('es') === 0 ? '/es/' : '/en/';
+      location.replace(target);
+    </script>
+  </head>
+  <body>
+    <p><a href="/es/">Español</a> · <a href="/en/">English</a> · <a href="/ca/">Català</a></p>
+  </body>
+</html>

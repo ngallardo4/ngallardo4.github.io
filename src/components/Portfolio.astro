@@ -1,0 +1,260 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import profile from '../assets/profile.jpg';
+import { content, languages, type Lang } from '../i18n/content';
+import { site, skills } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang];
+const current = languages.find((l) => l.code === lang)!;
+const languageLabel = { es: 'Idioma', en: 'Language', ca: 'Idioma' }[lang];
+
+// Icono de ubicación en línea: hereda el color del texto (currentColor), sin colores propios.
+const pinIcon =
+  '<svg class="icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+---
+
+<Base lang={lang} t={t}>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#top">{site.name}</a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#about">{t.nav.about}</a>
+        <a href="#skills">{t.nav.skills}</a>
+        <a href="#project">{t.nav.project}</a>
+        <a href="#stories">{t.nav.stories}</a>
+        <a href="#experience">{t.nav.experience}</a>
+        <a href="#contact">{t.nav.contact}</a>
+        <details class="lang-menu">
+          <summary aria-label={languageLabel}>{current.label}</summary>
+          <ul>
+            {
+              languages.map((l) => (
+                <li>
+                  <a
+                    href={`/${l.code}/`}
+                    hreflang={l.code}
+                    lang={l.code}
+                    aria-current={l.code === lang ? 'true' : undefined}
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>{site.name}</h1>
+          <p class="role">{t.hero.role}</p>
+          <p class="status"><span class="dot" aria-hidden="true"></span>{t.hero.status}</p>
+          <p class="lead">{t.hero.tagline}</p>
+          <p class="location"><Fragment set:html={pinIcon} />{t.hero.location}</p>
+          <div class="actions">
+            <a class="btn" href="#contact">{t.hero.contactCta}</a>
+            <a class="btn secondary" href="#project">{t.hero.projectCta}</a>
+          </div>
+        </div>
+        <div class="portrait">
+          <Image src={profile} alt={t.hero.photoAlt} width={480} height={454} loading="eager" />
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <h2 class="section-title">{t.about.heading}</h2>
+        <p class="about-text">{t.about.text}</p>
+        <div class="grid cols-4">
+          {
+            t.about.traits.map((trait) => (
+              <article class="card">
+                <h3>{trait.title}</h3>
+                <p>{trait.text}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <h2 class="section-title">{t.skills.heading}</h2>
+        <div class="grid cols-3">
+          {
+            skills.map((group) => (
+              <div class="card skill-group">
+                <h3>{t.skills.groups[group.key]}</h3>
+                <ul class="chips">
+                  {group.items.map((item) => (
+                    <li class="chip">{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+        <p class="note">{t.skills.ai}</p>
+      </div>
+    </section>
+
+    <section id="project">
+      <div class="wrap">
+        <h2 class="section-title">{t.project.heading}</h2>
+        <div class="project-head">
+          <h3>{t.project.title}</h3>
+          <p class="lead">{t.project.text}</p>
+        </div>
+
+        <div class="video">
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${site.videoId}`}
+            title={t.project.videoTitle}
+            loading="lazy"
+            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen></iframe>
+        </div>
+
+        <h3 class="sub">{t.project.highlightsHeading}</h3>
+        <ul class="highlights">
+          {t.project.highlights.map((item) => <li>{item}</li>)}
+        </ul>
+
+        <ul class="chips">
+          {t.project.stack.map((item) => <li class="chip">{item}</li>)}
+        </ul>
+
+        <p class="privacy">{t.project.privacy}</p>
+      </div>
+    </section>
+
+    <section id="stories">
+      <div class="wrap">
+        <h2 class="section-title">{t.stories.heading}</h2>
+        <p class="lead" style="margin-bottom: 1.75rem">{t.stories.intro}</p>
+        <div class="grid cols-3">
+          {
+            t.stories.items.map((story) => (
+              <article class="card story">
+                <h3>{story.title}</h3>
+                <span class="label">{t.stories.problemLabel}</span>
+                <p>{story.problem}</p>
+                <span class="label">{t.stories.solutionLabel}</span>
+                <p>{story.solution}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <h2 class="section-title">{t.experience.heading}</h2>
+
+        <h3 class="sub-heading">{t.experience.jobsHeading}</h3>
+        <div class="timeline">
+          {
+            t.experience.jobs.map((job) => (
+              <article class="card">
+                <h3>
+                  {job.role} · {job.company}
+                </h3>
+                <p class="meta">{job.period}</p>
+                <p>{job.text}</p>
+              </article>
+            ))
+          }
+        </div>
+
+        <h3 class="sub-heading">{t.experience.educationHeading}</h3>
+        <div class="timeline">
+          {
+            t.experience.education.map((item) => (
+              <article class="card">
+                <h3>{item.title}</h3>
+                <p class="meta">
+                  {item.school} · {item.period}
+                </p>
+              </article>
+            ))
+          }
+        </div>
+
+        <h3 class="sub-heading">{t.experience.languagesHeading}</h3>
+        <ul class="langs">
+          {
+            t.experience.languages.map((l) => (
+              <li>
+                <strong>{l.name}</strong> · {l.level}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <h2 class="section-title">{t.contact.heading}</h2>
+        <p class="lead">{t.contact.text}</p>
+        <p class="contact-availability" set:html={`${pinIcon}${t.contact.availability}`} />
+        <div class="actions">
+          <a
+            class="btn"
+            id="email-link"
+            href="#contact"
+            data-user={site.emailUser}
+            data-domain={site.emailDomain}
+            data-label={t.contact.emailLabel}>{t.contact.emailLabel}</a
+          >
+          <a class="btn secondary" href={site.linkedin} rel="noopener">{t.contact.linkedinLabel}</a>
+          <a class="btn secondary" href={site.github} rel="noopener">{t.contact.githubLabel}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© {new Date().getFullYear()} {site.name} · {t.footer}</p>
+    </div>
+  </footer>
+
+  <script>
+    // Monta el enlace de correo en el navegador para que la dirección completa
+    // no aparezca en el HTML estático.
+    // El selector de idioma es un <details>: se cierra al pulsar fuera o con Escape.
+    const menu = document.querySelector('.lang-menu');
+    if (menu instanceof HTMLDetailsElement) {
+      document.addEventListener('click', (event) => {
+        if (!menu.contains(event.target as Node)) menu.open = false;
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') menu.open = false;
+      });
+    }
+
+    const link = document.getElementById('email-link');
+    if (link instanceof HTMLAnchorElement) {
+      const { user, domain } = link.dataset;
+      if (user && domain) {
+        link.href = `mailto:${user}@${domain}`;
+      }
+    }
+  </script>
+</Base>
