@@ -91,7 +91,7 @@ const es: Content = {
       frontend: 'Frontend y móvil',
       tools: 'Herramientas y práctica',
     },
-    ai: 'Uso herramientas de IA a diario para encontrar soluciones robustas y escalables, y siempre verifico el resultado con tests y revisión del código.',
+    ai: 'Soy partidario de la IA: me ayuda a encontrar soluciones adaptadas a cada proyecto, a comparar distintas opciones y, aportando mi criterio y mi conocimiento, a llegar a veces a una solución mejor de la que tenía en mente, y todo mucho más rápido.',
   },
   project: {
     heading: 'Proyecto destacado',
@@ -235,7 +235,7 @@ const en: Content = {
       frontend: 'Frontend and mobile',
       tools: 'Tools and practice',
     },
-    ai: 'I use AI tools every day to find robust, scalable solutions, and I always verify the result with tests and code review.',
+    ai: 'I am in favour of AI: it helps me find solutions adapted to each project, compare different options and, bringing my own judgement and knowledge, sometimes reach a better solution than the one I had in mind, and all of it much faster.',
   },
   project: {
     heading: 'Featured project',
@@ -379,7 +379,7 @@ const ca: Content = {
       frontend: 'Frontend i mòbil',
       tools: 'Eines i pràctica',
     },
-    ai: "Utilitzo eines d'IA cada dia per trobar solucions robustes i escalables, i sempre verifico el resultat amb tests i revisió del codi.",
+    ai: "Sóc partidari de la IA: m'ajuda a trobar solucions adaptades a cada projecte, a comparar diferents opcions i, aportant el meu criteri i el meu coneixement, a arribar de vegades a una solució millor de la que tenia al cap, i tot molt més ràpid.",
   },
   project: {
     heading: 'Projecte destacat',
