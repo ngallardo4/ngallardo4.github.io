@@ -64,7 +64,7 @@ const es: Content = {
   },
   about: {
     heading: 'Sobre mí',
-    text: 'Soy desarrollador full stack y trabajo en una startup desde octubre de 2025. Me gusta mucho trabajar y aprender: además de mi jornada, dedico mi tiempo libre a proyectos personales con los que sigo creciendo. Disfruto del trabajo en equipo, de la buena comunicación y de ayudar a los demás. Busco un equipo en el que aportar y seguir mejorando.',
+    text: 'Soy desarrollador full stack y trabajo en una startup desde enero de 2025. Me gusta mucho trabajar y aprender: además de mi jornada, dedico mi tiempo libre a proyectos personales con los que sigo creciendo. Disfruto del trabajo en equipo, de la buena comunicación y de ayudar a los demás. Busco un equipo en el que aportar y seguir mejorando.',
     traits: [
       {
         title: 'Ganas de trabajar',
@@ -147,7 +147,7 @@ const es: Content = {
       {
         role: 'Full Stack Developer',
         company: 'Adetres Software, S.L.',
-        period: 'Octubre 2025 – actualidad',
+        period: 'Enero 2025 – actualidad',
         text: 'Desarrollo y mantenimiento de APIs REST con Java (Spring Boot) y Node.js, aplicaciones móviles con React Native y TypeScript, y funcionalidades en tiempo real. Trabajo en equipo con Git, en una startup donde asumo tareas muy variadas.',
       },
     ],
@@ -208,7 +208,7 @@ const en: Content = {
   },
   about: {
     heading: 'About me',
-    text: 'I am a full stack developer and I have worked at a startup since October 2025. I really enjoy working and learning: besides my working day, I spend my free time on personal projects that help me keep growing. I enjoy teamwork, good communication and helping others. I am looking for a team where I can contribute and keep improving.',
+    text: 'I am a full stack developer and I have worked at a startup since January 2025. I really enjoy working and learning: besides my working day, I spend my free time on personal projects that help me keep growing. I enjoy teamwork, good communication and helping others. I am looking for a team where I can contribute and keep improving.',
     traits: [
       {
         title: 'Drive to work',
@@ -291,7 +291,7 @@ const en: Content = {
       {
         role: 'Full Stack Developer',
         company: 'Adetres Software, S.L.',
-        period: 'October 2025 – present',
+        period: 'January 2025 – present',
         text: 'Building and maintaining REST APIs with Java (Spring Boot) and Node.js, mobile applications with React Native and TypeScript, and real-time features. Teamwork with Git, in a startup where I take on very varied tasks.',
       },
     ],
@@ -352,7 +352,7 @@ const ca: Content = {
   },
   about: {
     heading: 'Sobre mi',
-    text: "Sóc desenvolupador full stack i treballo en una startup des d'octubre del 2025. M'agrada molt treballar i aprendre: a més de la meva jornada, dedico el meu temps lliure a projectes personals amb els quals continuo creixent. Gaudeixo del treball en equip, de la bona comunicació i d'ajudar els altres. Busco un equip on aportar i seguir millorant.",
+    text: "Sóc desenvolupador full stack i treballo en una startup des del gener del 2025. M'agrada molt treballar i aprendre: a més de la meva jornada, dedico el meu temps lliure a projectes personals amb els quals continuo creixent. Gaudeixo del treball en equip, de la bona comunicació i d'ajudar els altres. Busco un equip on aportar i seguir millorant.",
     traits: [
       {
         title: 'Ganes de treballar',
@@ -435,7 +435,7 @@ const ca: Content = {
       {
         role: 'Full Stack Developer',
         company: 'Adetres Software, S.L.',
-        period: 'Octubre 2025 – actualitat',
+        period: 'Gener 2025 – actualitat',
         text: "Desenvolupament i manteniment d'APIs REST amb Java (Spring Boot) i Node.js, aplicacions mòbils amb React Native i TypeScript, i funcionalitats en temps real. Treball en equip amb Git, en una startup on assumeixo tasques molt variades.",
       },
     ],
